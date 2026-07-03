@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAMIGATA — メンズ髪型アーカイブ</title>
+<style>
+  /* ============ tokens ============ */
+  :root{
+    --bg:#f4f2ef;            /* warm paper, biased toward the beige accent */
+    --surface:#ffffff;
+    --surface-2:#ece9e4;
+    --ink:#26221d;
+    --ink-2:#6d675e;
+    --line:#ddd8d0;
+    --accent:#a5764a;        /* salon walnut */
+    --accent-ink:#ffffff;
+    --chip-on:#26221d;
+    --chip-on-ink:#f4f2ef;
+    --shadow:0 1px 2px rgba(38,34,29,.06),0 8px 24px rgba(38,34,29,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17181b;
+      --surface:#1f2125;
+      --surface-2:#26282d;
+      --ink:#edeae5;
+      --ink-2:#9a958c;
+      --line:#33353b;
+      --accent:#c99e6e;
+      --accent-ink:#17181b;
+      --chip-on:#edeae5;
+      --chip-on-ink:#17181b;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f4f2ef; --surface:#ffffff; --surface-2:#ece9e4; --ink:#26221d; --ink-2:#6d675e;
+    --line:#ddd8d0; --accent:#a5764a; --accent-ink:#ffffff; --chip-on:#26221d; --chip-on-ink:#f4f2ef;
+    --shadow:0 1px 2px rgba(38,34,29,.06),0 8px 24px rgba(38,34,29,.07);
+  }
+  :root[data-theme="dark"]{
+    --bg:#17181b; --surface:#1f2125; --surface-2:#26282d; --ink:#edeae5; --ink-2:#9a958c;
+    --line:#33353b; --accent:#c99e6e; --accent-ink:#17181b; --chip-on:#edeae5; --chip-on-ink:#17181b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic Medium",system-ui,sans-serif;
+    font-size:14px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+
+  /* ============ header ============ */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .masthead{display:flex;align-items:baseline;gap:12px;padding:14px 0 10px}
+  .wordmark{
+    font-family:"Avenir Next Condensed","Arial Narrow",ui-sans-serif,sans-serif;
+    font-weight:700;font-size:22px;letter-spacing:.22em;line-height:1;
+  }
+  .wordmark .dot{color:var(--accent)}
+  .tagline{font-size:11px;color:var(--ink-2);letter-spacing:.08em}
+
+  /* month tabs */
+  .months{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px;background:var(--surface)}
+  .months button{
+    flex:1;padding:9px 4px;text-align:center;border-right:1px solid var(--line);
+    transition:background .15s;
+  }
+  .months button:last-child{border-right:none}
+  .months .m-label{display:block;font-size:12px;color:var(--ink-2)}
+  .months .m-num{
+    display:block;font-family:"Avenir Next Condensed","Arial Narrow",ui-sans-serif,sans-serif;
+    font-weight:700;font-size:17px;letter-spacing:.05em;font-variant-numeric:tabular-nums;
+  }
+  .months button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+  .months button[aria-pressed="true"] .m-label{color:color-mix(in srgb,var(--chip-on-ink) 70%, transparent)}
+
+  /* ============ filters ============ */
+  .filters{padding:12px 0 4px;border-bottom:1px solid var(--line)}
+  .fgroup{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .fgroup .glabel{
+    flex:0 0 52px;font-size:10px;letter-spacing:.14em;color:var(--ink-2);
+    text-transform:uppercase;
+  }
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;padding:5px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);font-size:12.5px;white-space:nowrap;transition:background .15s,border-color .15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+
+  /* ============ toolbar ============ */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;padding:12px 0 4px}
+  .count{font-size:12px;color:var(--ink-2)}
+  .count b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+  .sortnote{font-size:11px;color:var(--ink-2);letter-spacing:.05em}
+
+  /* ============ grid ============ */
+  .grid{
+    display:grid;gap:12px;padding:10px 0 40px;
+    grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  }
+  .card{
+    display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  @media (hover:hover){
+    .card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(38,34,29,.08),0 16px 36px rgba(38,34,29,.12)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card, .months button, .chip{transition:none}
+    .card:hover{transform:none}
+  }
+  .thumb{position:relative;aspect-ratio:3/4;background:var(--surface-2)}
+  .thumb canvas{display:block;width:100%;height:100%}
+  .badge{
+    position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;
+    background:rgba(20,18,16,.55);backdrop-filter:blur(4px);
+    padding:3px 8px;border-radius:999px;
+  }
+  .badge .pf{width:7px;height:7px;border-radius:50%}
+  .pf.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+  .pf.tt{background:#25f4ee;box-shadow:2px 0 0 0 #fe2c55}
+  .likes{
+    position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:700;color:#fff;
+    background:rgba(20,18,16,.55);backdrop-filter:blur(4px);
+    padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
+  }
+  .meta{padding:9px 11px 11px}
+  .stylist{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px}
+  .vmark{color:var(--accent);font-size:12px}
+  .salon{font-size:11px;color:var(--ink-2);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .tag{font-size:9.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;letter-spacing:.03em}
+
+  .empty{padding:64px 0;text-align:center;color:var(--ink-2)}
+  .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+
+  footer.site{border-top:1px solid var(--line);padding:18px 0 40px;font-size:11px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <div class="wordmark">KAMIGATA<span class="dot">.</span></div>
+      <div class="tagline">バズってる髪型だけ、月ごとに。</div>
+    </div>
+    <nav class="months" id="months" aria-label="月で絞り込み"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="filters" id="filters" aria-label="絞り込み"></section>
+  <div class="toolbar">
+    <div class="count"><b id="count">0</b> 件</div>
+    <div class="sortnote">人気順（いいね数）</div>
+  </div>
+  <main class="grid" id="grid"></main>
+  <footer class="site">
+    掲載データはプロトタイプ用のサンプルです。実運用では有名美容師のアカウントとバズ投稿をキュレーションし、各SNSの規約に沿って投稿へリンクします。
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   filter definitions
+============================================================ */
+const LENGTHS = [
+  ["all","すべて"],["veryshort","ベリーショート"],["short","ショート"],
+  ["mash","マッシュ"],["medium","ミディアム"]
+];
+const PERMS = [
+  ["all","すべて"],["none","パーマなし"],["nuance","ニュアンス"],
+  ["twist","ツイスト"],["spiral","スパイラル"],["twistspiral","ツイスパ"]
+];
+const COLORS = [
+  ["all","すべて"],["black","ブラック"],["brown","ブラウン"],
+  ["beige","ベージュ"],["ash","アッシュ"],["hightone","ハイトーン"]
+];
+const PLATFORMS = [["all","すべて"],["instagram","Instagram"],["tiktok","TikTok"]];
+
+const LABEL = {};
+[...LENGTHS,...PERMS,...COLORS,...PLATFORMS].forEach(([k,v])=>LABEL[k]??=v);
+LABEL.none = "パーマなし";
+
+/* ============================================================
+   sample data
+   monthOffset: 0 = 今月, 1 = 先月, 2 = 先々月
+   実運用では url を実際の投稿 URL に置き換える
+============================================================ */
+const POSTS = [
+  // ---- 今月 ----
+  {id:"p01",monthOffset:0,platform:"instagram",stylist:"佐野 リク",salon:"LIPPS 原宿",area:"原宿",verified:true, length:"mash",perm:"twistspiral",color:"black",likes:48200,url:"https://www.instagram.com/p/SAMPLE01/"},
+  {id:"p02",monthOffset:0,platform:"tiktok",stylist:"ヒロト / 波巻き職人",salon:"OCEAN TOKYO",area:"渋谷",verified:true, length:"medium",perm:"spiral",color:"brown",likes:112000,url:"https://www.tiktok.com/@sample/video/02"},
+  {id:"p03",monthOffset:0,platform:"instagram",stylist:"三嶋 蒼",salon:"GOALD 渋谷",area:"渋谷",verified:true, length:"short",perm:"nuance",color:"ash",likes:23100,url:"https://www.instagram.com/p/SAMPLE03/"},
+  {id:"p04",monthOffset:0,platform:"tiktok",stylist:"カズマ",salon:"MENON 名古屋",area:"名古屋",verified:false,length:"mash",perm:"twist",color:"beige",likes:87600,url:"https://www.tiktok.com/@sample/video/04"},
+  {id:"p05",monthOffset:0,platform:"instagram",stylist:"早瀬 陽",salon:"ALBUM 新宿",area:"新宿",verified:true, length:"veryshort",perm:"none",color:"black",likes:15400,url:"https://www.instagram.com/p/SAMPLE05/"},
+  {id:"p06",monthOffset:0,platform:"instagram",stylist:"内藤 樹",salon:"Dolce 表参道",area:"表参道",verified:false,length:"medium",perm:"nuance",color:"hightone",likes:9800,url:"https://www.instagram.com/p/SAMPLE06/"},
+  {id:"p07",monthOffset:0,platform:"tiktok",stylist:"ソウタ / メンズ特化",salon:"HAVANA 心斎橋",area:"大阪",verified:true, length:"short",perm:"twist",color:"black",likes:64300,url:"https://www.tiktok.com/@sample/video/07"},
+  {id:"p08",monthOffset:0,platform:"instagram",stylist:"葛西 玲",salon:"BEKKU 恵比寿",area:"恵比寿",verified:false,length:"mash",perm:"none",color:"brown",likes:12700,url:"https://www.instagram.com/p/SAMPLE08/"},
+  {id:"p09",monthOffset:0,platform:"tiktok",stylist:"ユウキ",salon:"grow 福岡",area:"福岡",verified:false,length:"veryshort",perm:"nuance",color:"ash",likes:31500,url:"https://www.tiktok.com/@sample/video/09"},
+  {id:"p10",monthOffset:0,platform:"instagram",stylist:"真鍋 湊",salon:"LIPPS 吉祥寺",area:"吉祥寺",verified:true, length:"medium",perm:"twistspiral",color:"beige",likes:27900,url:"https://www.instagram.com/p/SAMPLE10/"},
+
+  // ---- 先月 ----
+  {id:"p11",monthOffset:1,platform:"instagram",stylist:"佐野 リク",salon:"LIPPS 原宿",area:"原宿",verified:true, length:"short",perm:"spiral",color:"black",likes:39800,url:"https://www.instagram.com/p/SAMPLE11/"},
+  {id:"p12",monthOffset:1,platform:"tiktok",stylist:"レン / 韓国風",salon:"th. 表参道",area:"表参道",verified:true, length:"mash",perm:"nuance",color:"black",likes:156000,url:"https://www.tiktok.com/@sample/video/12"},
+  {id:"p13",monthOffset:1,platform:"instagram",stylist:"三嶋 蒼",salon:"GOALD 渋谷",area:"渋谷",verified:true, length:"medium",perm:"none",color:"brown",likes:18600,url:"https://www.instagram.com/p/SAMPLE13/"},
+  {id:"p14",monthOffset:1,platform:"tiktok",stylist:"タイガ",salon:"NORA 銀座",area:"銀座",verified:false,length:"veryshort",perm:"twist",color:"ash",likes:52400,url:"https://www.tiktok.com/@sample/video/14"},
+  {id:"p15",monthOffset:1,platform:"instagram",stylist:"日下部 楓",salon:"OCEAN TOKYO 原宿",area:"原宿",verified:true, length:"mash",perm:"twistspiral",color:"hightone",likes:44100,url:"https://www.instagram.com/p/SAMPLE15/"},
+  {id:"p16",monthOffset:1,platform:"instagram",stylist:"渡辺 慧",salon:"kiki 札幌",area:"札幌",verified:false,length:"short",perm:"none",color:"beige",likes:8300,url:"https://www.instagram.com/p/SAMPLE16/"},
+  {id:"p17",monthOffset:1,platform:"tiktok",stylist:"アオイ / 骨格補正",salon:"Lond 銀座",area:"銀座",verified:true, length:"medium",perm:"spiral",color:"ash",likes:71200,url:"https://www.tiktok.com/@sample/video/17"},
+  {id:"p18",monthOffset:1,platform:"instagram",stylist:"堀田 迅",salon:"MERICAN BARBERSHOP",area:"神戸",verified:false,length:"veryshort",perm:"none",color:"black",likes:11900,url:"https://www.instagram.com/p/SAMPLE18/"},
+  {id:"p19",monthOffset:1,platform:"tiktok",stylist:"コウセイ",salon:"snob 京都",area:"京都",verified:false,length:"mash",perm:"twist",color:"brown",likes:29700,url:"https://www.tiktok.com/@sample/video/19"},
+
+  // ---- 先々月 ----
+  {id:"p20",monthOffset:2,platform:"instagram",stylist:"早瀬 陽",salon:"ALBUM 新宿",area:"新宿",verified:true, length:"mash",perm:"nuance",color:"brown",likes:33400,url:"https://www.instagram.com/p/SAMPLE20/"},
+  {id:"p21",monthOffset:2,platform:"tiktok",stylist:"ヒロト / 波巻き職人",salon:"OCEAN TOKYO",area:"渋谷",verified:true, length:"medium",perm:"twistspiral",color:"black",likes:98500,url:"https://www.tiktok.com/@sample/video/21"},
+  {id:"p22",monthOffset:2,platform:"instagram",stylist:"真鍋 湊",salon:"LIPPS 吉祥寺",area:"吉祥寺",verified:true, length:"short",perm:"twist",color:"hightone",likes:21800,url:"https://www.instagram.com/p/SAMPLE22/"},
+  {id:"p23",monthOffset:2,platform:"instagram",stylist:"葛西 玲",salon:"BEKKU 恵比寿",area:"恵比寿",verified:false,length:"veryshort",perm:"nuance",color:"beige",likes:7600,url:"https://www.instagram.com/p/SAMPLE23/"},
+  {id:"p24",monthOffset:2,platform:"tiktok",stylist:"レン / 韓国風",salon:"th. 表参道",area:"表参道",verified:true, length:"mash",perm:"none",color:"ash",likes:134000,url:"https://www.tiktok.com/@sample/video/24"},
+  {id:"p25",monthOffset:2,platform:"instagram",stylist:"内藤 樹",salon:"Dolce 表参道",area:"表参道",verified:false,length:"medium",perm:"spiral",color:"beige",likes:14200,url:"https://www.instagram.com/p/SAMPLE25/"},
+  {id:"p26",monthOffset:2,platform:"tiktok",stylist:"ソウタ / メンズ特化",salon:"HAVANA 心斎橋",area:"大阪",verified:true, length:"short",perm:"none",color:"black",likes:58900,url:"https://www.tiktok.com/@sample/video/26"},
+  {id:"p27",monthOffset:2,platform:"instagram",stylist:"日下部 楓",salon:"OCEAN TOKYO 原宿",area:"原宿",verified:true, length:"mash",perm:"spiral",color:"black",likes:40600,url:"https://www.instagram.com/p/SAMPLE27/"},
+];
+
+/* ============================================================
+   state
+============================================================ */
+const state = {month:0, length:"all", perm:"all", color:"all", platform:"all"};
+
+const now = new Date();
+function monthInfo(offset){
+  const d = new Date(now.getFullYear(), now.getMonth()-offset, 1);
+  return {num:d.getMonth()+1, year:d.getFullYear(), label:["今月","先月","先々月"][offset]};
+}
+
+/* ============================================================
+   month tabs
+============================================================ */
+const monthsEl = document.getElementById("months");
+[0,1,2].forEach(off=>{
+  const m = monthInfo(off);
+  const b = document.createElement("button");
+  b.innerHTML = `<span class="m-label">${m.label}</span><span class="m-num">${m.num}月</span>`;
+  b.setAttribute("aria-pressed", String(state.month===off));
+  b.addEventListener("click",()=>{state.month=off; syncPressed(monthsEl,off); render();});
+  monthsEl.appendChild(b);
+});
+function syncPressed(container, activeIdx){
+  [...container.children].forEach((c,i)=>c.setAttribute("aria-pressed",String(i===activeIdx)));
+}
+
+/* ============================================================
+   filter chips
+============================================================ */
+const GROUPS = [
+  {key:"length", label:"長さ", options:LENGTHS},
+  {key:"perm", label:"パーマ", options:PERMS},
+  {key:"color", label:"カラー", options:COLORS},
+  {key:"platform", label:"SNS", options:PLATFORMS},
+];
+const filtersEl = document.getElementById("filters");
+GROUPS.forEach(g=>{
+  const row = document.createElement("div");
+  row.className = "fgroup";
+  const lab = document.createElement("span");
+  lab.className = "glabel"; lab.textContent = g.label;
+  const chips = document.createElement("div");
+  chips.className = "chips"; chips.setAttribute("role","group"); chips.setAttribute("aria-label",g.label);
+  g.options.forEach(([val,text])=>{
+    const c = document.createElement("button");
+    c.className = "chip"; c.textContent = text;
+    c.setAttribute("aria-pressed", String(state[g.key]===val));
+    c.addEventListener("click",()=>{
+      state[g.key]=val;
+      [...chips.children].forEach(x=>x.setAttribute("aria-pressed","false"));
+      c.setAttribute("aria-pressed","true");
+      render();
+    });
+    chips.appendChild(c);
+  });
+  row.append(lab,chips);
+  filtersEl.appendChild(row);
+});
+
+/* ============================================================
+   generative thumbnail — 属性に連動した簡易イラスト
+   （実運用では投稿のサムネイル画像に置き換わる部分）
+============================================================ */
+const HAIR = {
+  black:{base:"#23252c",hi:"#3a3e49"},
+  brown:{base:"#5b4030",hi:"#7a5741"},
+  beige:{base:"#a98a63",hi:"#c4a67d"},
+  ash:{base:"#767d87",hi:"#939aa5"},
+  hightone:{base:"#d9c69a",hi:"#ece0be"},
+};
+const BACKDROP = {
+  black:["#c9cdd6","#aab0bd"], brown:["#e3d2c2","#cbb49e"], beige:["#e9ddc9","#d2c1a4"],
+  ash:["#d3d8de","#b7bec8"], hightone:["#e6e2d6","#cfc9b6"],
+};
+function mulberry(seed){
+  let a = seed;
+  return function(){
+    a|=0; a = a+0x6D2B79F5|0;
+    let t = Math.imul(a^a>>>15,1|a);
+    t = t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function drawThumb(canvas, post){
+  const W=300,H=400,dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  const x = canvas.getContext("2d");
+  x.scale(dpr,dpr);
+  const rnd = mulberry([...post.id].reduce((s,c)=>s*31+c.charCodeAt(0),7));
+  const hair = HAIR[post.color], bd = BACKDROP[post.color];
+
+  // backdrop
+  const g = x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,bd[0]); g.addColorStop(1,bd[1]);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.globalAlpha=.25; x.fillStyle="#ffffff";
+  x.beginPath(); x.ellipse(W/2,H*0.42,110,150,0,0,7); x.fill();
+  x.globalAlpha=1;
+
+  const cx=W/2, cy=H*0.44, fw=62, fh=80;
+
+  // shoulders / tee
+  x.fillStyle="#2c2e33";
+  x.beginPath();
+  x.moveTo(cx-95,H);
+  x.quadraticCurveTo(cx-92,H-88,cx-40,H-102);
+  x.lineTo(cx+40,H-102);
+  x.quadraticCurveTo(cx+92,H-88,cx+95,H);
+  x.closePath(); x.fill();
+
+  // neck
+  x.fillStyle="#e3b98f";
+  x.fillRect(cx-16,cy+fh-24,32,46);
+
+  // face
+  x.fillStyle="#eec49b";
+  x.beginPath(); x.ellipse(cx,cy,fw,fh,0,0,7); x.fill();
+  // ears
+  x.beginPath(); x.ellipse(cx-fw+2,cy+8,9,14,0,0,7); x.ellipse(cx+fw-2,cy+8,9,14,0,0,7); x.fill();
+
+  // ---- hair silhouette by length ----
+  x.fillStyle=hair.base;
+  x.beginPath();
+  if(post.length==="veryshort"){
+    x.ellipse(cx,cy-fh*0.42,fw+6,fh*0.62,0,Math.PI,0);
+    x.lineTo(cx+fw+6,cy-4); x.lineTo(cx+fw-8,cy-14);
+    x.quadraticCurveTo(cx,cy-fh*0.52,cx-fw+8,cy-14);
+    x.lineTo(cx-fw-6,cy-4);
+  }else if(post.length==="short"){
+    x.ellipse(cx,cy-fh*0.36,fw+9,fh*0.72,0,Math.PI,0);
+    x.lineTo(cx+fw+9,cy+2); x.lineTo(cx+fw-6,cy-2);
+    x.quadraticCurveTo(cx+20,cy-fh*0.34,cx-30,cy-fh*0.30);
+    x.quadraticCurveTo(cx-fw,cy-fh*0.20,cx-fw-2,cy+4);
+    x.lineTo(cx-fw-9,cy+2);
+  }else if(post.length==="mash"){
+    x.ellipse(cx,cy-fh*0.28,fw+12,fh*0.86,0,Math.PI,0);
+    x.lineTo(cx+fw+12,cy+16); x.lineTo(cx+fw-2,cy+12);
+    x.quadraticCurveTo(cx,cy-fh*0.10,cx-fw+2,cy+12);
+    x.lineTo(cx-fw-12,cy+16);
+  }else{ // medium — センターパート気味に流す
+    x.ellipse(cx,cy-fh*0.24,fw+15,fh*0.95,0,Math.PI,0);
+    x.lineTo(cx+fw+15,cy+34); x.lineTo(cx+fw+2,cy+30);
+    x.quadraticCurveTo(cx+fw*0.55,cy-fh*0.05,cx+10,cy-fh*0.30);
+    x.lineTo(cx-10,cy-fh*0.30);
+    x.quadraticCurveTo(cx-fw*0.55,cy-fh*0.05,cx-fw-2,cy+30);
+    x.lineTo(cx-fw-15,cy+34);
+  }
+  x.closePath(); x.fill();
+
+  // ---- texture strokes by perm ----
+  x.strokeStyle=hair.hi; x.lineWidth=2.4; x.lineCap="round";
+  const top=cy-fh*1.05, bottom={veryshort:cy-16,short:cy-2,mash:cy+10,medium:cy+28}[post.length];
+  const n=14;
+  for(let i=0;i<n;i++){
+    const t=i/(n-1);
+    const sx=cx-fw*0.92+t*fw*1.84 + (rnd()-0.5)*6;
+    const ln=(bottom-top)*(0.35+rnd()*0.45);
+    const sy=top+18+rnd()*14;
+    x.beginPath();
+    if(post.perm==="none"){
+      x.moveTo(sx,sy); x.quadraticCurveTo(sx+(t-0.5)*14,sy+ln*0.6,sx+(t-0.5)*22,sy+ln);
+    }else if(post.perm==="nuance"){
+      x.moveTo(sx,sy);
+      x.bezierCurveTo(sx+8,sy+ln*0.33,sx-8,sy+ln*0.66,sx+(t-0.5)*18,sy+ln);
+    }else if(post.perm==="twist"){
+      x.moveTo(sx,sy);
+      for(let k=1;k<=4;k++) x.lineTo(sx+(k%2?7:-7),sy+ln*k/4);
+    }else if(post.perm==="spiral"){
+      x.moveTo(sx,sy);
+      for(let k=1;k<=6;k++) x.quadraticCurveTo(sx+(k%2?12:-12),sy+ln*(k-0.5)/6,sx,sy+ln*k/6);
+    }else{ // twistspiral
+      x.moveTo(sx,sy);
+      for(let k=1;k<=5;k++) x.quadraticCurveTo(sx+(k%2?10:-10),sy+ln*(k-0.5)/5,sx+(k%2?4:-4),sy+ln*k/5);
+    }
+    x.globalAlpha=.5+rnd()*.4;
+    x.stroke();
+  }
+  x.globalAlpha=1;
+
+  // eyebrows — 最小限の顔情報
+  x.strokeStyle="#c79a6f"; x.lineWidth=3;
+  const by={veryshort:cy-14,short:cy-10,mash:cy+4,medium:cy-2}[post.length]+8;
+  x.beginPath(); x.moveTo(cx-34,by); x.lineTo(cx-14,by-2); x.moveTo(cx+14,by-2); x.lineTo(cx+34,by); x.stroke();
+}
+
+/* ============================================================
+   render
+============================================================ */
+const gridEl = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const fmt = n => n>=10000 ? (n/10000).toFixed(1).replace(/\.0$/,"")+"万" : n.toLocaleString("ja-JP");
+
+function render(){
+  const list = POSTS
+    .filter(p=>p.monthOffset===state.month)
+    .filter(p=>state.length==="all"||p.length===state.length)
+    .filter(p=>state.perm==="all"||p.perm===state.perm)
+    .filter(p=>state.color==="all"||p.color===state.color)
+    .filter(p=>state.platform==="all"||p.platform===state.platform)
+    .sort((a,b)=>b.likes-a.likes);
+
+  countEl.textContent = list.length;
+  gridEl.innerHTML = "";
+
+  if(!list.length){
+    const d = document.createElement("div");
+    d.className="empty";
+    d.innerHTML="<b>該当する髪型がありません</b>条件をゆるめて探してみてください";
+    gridEl.appendChild(d);
+    return;
+  }
+
+  list.forEach(p=>{
+    const a = document.createElement("a");
+    a.className="card"; a.href=p.url; a.target="_blank"; a.rel="noopener noreferrer";
+    a.setAttribute("aria-label",`${p.stylist}の${LABEL[p.length]}スタイル（${p.platform==="instagram"?"Instagram":"TikTok"}で開く）`);
+    const pf = p.platform==="instagram"
+      ? '<span class="pf ig"></span>Instagram'
+      : '<span class="pf tt"></span>TikTok';
+    a.innerHTML = `
+      <div class="thumb">
+        <canvas aria-hidden="true"></canvas>
+        <span class="badge">${pf}</span>
+        <span class="likes">♥ ${fmt(p.likes)}</span>
+      </div>
+      <div class="meta">
+        <div class="stylist">${p.stylist}${p.verified?'<span class="vmark" title="有名美容師">◆</span>':""}</div>
+        <div class="salon">${p.salon} ・ ${p.area}</div>
+        <div class="tags">
+          <span class="tag">${LABEL[p.length]}</span>
+          <span class="tag">${LABEL[p.perm]}</span>
+          <span class="tag">${LABEL[p.color]}</span>
+        </div>
+      </div>`;
+    drawThumb(a.querySelector("canvas"), p);
+    gridEl.appendChild(a);
+  });
+}
+render();
+</script>
+</body>
+</html>
